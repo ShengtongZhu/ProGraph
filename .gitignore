@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.env.local
+
+# Runtime outputs (regenerate with scripts/run_*.py)
+results/
+cache/
+logs/
+output/
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+
+# LoCoMo dataset (third-party, must be downloaded separately)
+dataset/
