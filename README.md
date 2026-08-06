@@ -35,6 +35,16 @@ cp .env.example .env
 # Edit .env and add your OPENAI_API_KEY
 ```
 
+### Baseline extra dependencies (optional)
+
+The core ProGraph pipeline (and the `rag`, `fullcontext`, `oracle` baselines)
+only needs `requirements.txt`. Three baselines lazily import third-party code
+at run time, needed only if you evaluate them:
+
+- `mem0` — `pip install mem0ai jinja2`
+- `amem` — the A-Mem authors' released code (providing the `memory_layer` package) on your `PYTHONPATH`
+- `hipporag` — the official HippoRAG release (providing `src/hipporag`) on your `PYTHONPATH`
+
 ## Quickstart
 
 Run ProGraph on MemHop scenario 1 (100 questions, ~10 min, ~$1 on `gpt-4o-mini`):
@@ -141,12 +151,11 @@ If you use ProGraph or MemHop in your research, please cite:
 @article{zhu2026prograph,
   title={Profile-Graph Memory for LLM Agents: Implicit Cross-Entity Traversal through Narrative Profiles},
   author={Zhu, Shengtong},
-  journal={arXiv preprint arXiv:XXXX.XXXXX},
+  journal={arXiv preprint arXiv:2607.19359},
   year={2026}
 }
 ```
 
-(The arXiv ID will be updated when the preprint is posted.)
 
 ## License
 
@@ -156,10 +165,3 @@ The MemHop benchmark is fully synthetic and released under the same MIT license.
 LoCoMo is a third-party dataset (Maharana et al., 2024) with its own license;
 this repository does not redistribute it.
 
-## A note on file naming
-
-Some internal files in this release use the legacy development name
-`residual_concept` (the original codename for ProGraph during development).
-The current code uses `ProGraphRunner` and the CLI flag `--systems prograph`;
-any reference to `residual_concept` in older log artefacts refers to the same
-system described in the paper.
